@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>Хувийн санхүү, өдрийн тэмдэглэл & нууц сейф</title>
+<style>
+:root{--bg:#070b14;--panel:#0f172a;--panel2:#1e293b;--line:#334155;--text:#f1f5f9;--muted:#94a3b8;--green:#34d399;--blue:#38bdf8;--red:#fb7185;--purple:#c084fc;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;padding:20px 14px 50px;background:radial-gradient(850px 450px at 5% 0%,#064e3b44,transparent 60%),radial-gradient(800px 450px at 95% 0%,#312e8144,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1150px;margin:auto}
+header,.panel,.metric,.gate,.table-wrap,.entry{background:#0f172aeF;border:1px solid #33415588;border-radius:18px;box-shadow:0 16px 40px #0005}
+header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#052e16;background:linear-gradient(135deg,#34d399,#38bdf8)}h1{font-size:18px;margin:0}.sub{font-size:12px;color:var(--muted);margin:4px 0 0}.nav{display:flex;gap:5px;flex-wrap:wrap;background:#070b14;padding:5px;border:1px solid #334155;border-radius:13px}.nav button{background:transparent;color:var(--muted);padding:9px 13px}.nav button.active{background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#042f2e}.nav button[data-view="vault"].active{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white}.nav button[data-view="journal"].active{background:linear-gradient(135deg,#f59e0b,#f97316);color:#271300}
+button{border:0;border-radius:11px;padding:10px 14px;font-weight:650;font:inherit;cursor:pointer;color:#04131c;background:linear-gradient(135deg,#10b981,#0ea5e9)}button.secondary{background:#1e293b;color:var(--text);border:1px solid #475569}button.purple{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:white}button.danger{background:#7f1d1d55;color:#fda4af;border:1px solid #fb718555;padding:6px 10px;font-size:12px}button.small{padding:7px 10px;font-size:12px}
+.toast{display:none;padding:11px 14px;margin:0 0 15px;border-radius:12px}.toast.show{display:block;background:#064e3b;color:#a7f3d0;border:1px solid #10b98166}.toast.error{background:#4c0519;color:#fecdd3;border-color:#fb718566}
+.view{display:none}.view.active{display:block}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px}.metric{padding:16px;border-top:3px solid var(--accent)}.metric small{color:var(--muted);display:block;margin-bottom:8px}.metric strong{font-size:19px;color:var(--accent);overflow-wrap:anywhere}
+.panel{padding:18px;margin-bottom:16px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.head h2,.head h3{font-size:16px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.stack{display:grid;gap:10px}input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #475569;background:#070b14;color:var(--text);font:inherit;min-width:0}textarea{resize:vertical;min-height:95px;line-height:1.5}input:focus,select:focus,textarea:focus{outline:2px solid #38bdf866;border-color:#38bdf8}.hint{font-size:12px;color:var(--muted);line-height:1.5}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #33415566;font-size:13px}th{color:var(--muted);background:#070b1488}.tag{display:inline-block;padding:4px 8px;border-radius:30px;background:#334155;color:#e2e8f0;font-size:11px}.empty{text-align:center;color:var(--muted);padding:25px}
+.entries{display:grid;gap:12px}.entry{padding:16px}.entry-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.entry h3{margin:0 0 5px;font-size:16px}.entry time{font-size:12px;color:var(--muted)}.entry-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:12px 0 0;color:#e2e8f0}.entry-actions{display:flex;gap:7px;flex-wrap:wrap}.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.vault-card{background:#111b30;border:1px solid #334155;border-radius:15px;padding:14px;overflow:hidden}.vault-card img{width:100%;max-height:190px;object-fit:contain;border-radius:10px;background:#070b14}.filelink{display:inline-block;color:#7dd3fc;margin:8px 0;overflow-wrap:anywhere}.gate{max-width:420px;margin:25px auto;padding:25px;text-align:center;border-color:#a855f766}.hidden{display:none!important}
+@media(max-width:600px){body{padding:10px 9px 35px}header{padding:14px}.nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.nav button{padding:9px 5px;font-size:12px}.panel{padding:14px}.metric{padding:13px}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">₮</div><div><h1>Хувийн санхүү & Нууц сейф</h1><p class="sub">Санхүү · Өдрийн тэмдэглэл · Хувийн мэдээлэл</p></div></div>
+ <nav class="nav">
+  <button class="active" data-view="finance">Санхүү</button>
+  <button data-view="journal">Өдрийн тэмдэглэл</button>
+  <button data-view="vault">Нууц сейф</button>
+ </nav>
+</header>
+<div id="toast" class="toast" role="status"></div>
+
+<main id="finance" class="view active">
+ <section class="metrics">
+  <div class="metric" style="--accent:#34d399"><small>Орлого</small><strong id="mIncome">0 ₮</strong></div>
+  <div class="metric" style="--accent:#fb7185"><small>Зарлага</small><strong id="mExpense">0 ₮</strong></div>
+  <div class="metric" style="--accent:#38bdf8"><small>Цэвэр зөрүү</small><strong id="mNet">0 ₮</strong></div>
+  <div class="metric" style="--accent:#fbbf24"><small>Авлага</small><strong id="mReceivable">0 ₮</strong></div>
+  <div class="metric" style="--accent:#c084fc"><small>Нийт өр</small><strong id="mDebt">0 ₮</strong></div>
+ </section>
+ <section class="panel">
+  <div class="head"><h2>Санхүүгийн шинэ бүртгэл</h2><button class="danger" id="clearFinance">Бүх бүртгэл устгах</button></div>
+  <form id="financeForm" class="grid">
+   <input type="date" id="fDate" required>
+   <select id="fType"><option value="Орлого">Орлого</option><option value="Зарлага">Зарлага</option><option value="Авлага">Хүнээс авах мөнгө</option><option value="Хувь хүний өр">Хүнээс зээлсэн мөнгө</option><option value="Банкны өр">Банкны өр</option><option value="ББСБ өр">ББСБ өр</option></select>
+   <input id="fAccount" placeholder="Данс / эх үүсвэр (Бэлэн, Хаан...)">
+   <input id="fAmount" type="number" min="1" step="1" placeholder="Дүн (₮)" required>
+   <input id="fNote" placeholder="Тайлбар / хэнээс, юунд">
+   <button type="submit">Бүртгэл хадгалах</button>
+  </form>
+  <p class="hint">Бүртгэлүүд таны энэ төхөөрөмжийн браузерт хадгалагдана.</p>
+ </section>
+ <section class="panel">
+  <div class="head"><h2>Бүртгэл хайх, шүүх</h2></div>
+  <div class="grid"><input type="month" id="qMonth"><input type="date" id="qDate"><input id="qAccount" placeholder="Данс / тайлбараар хайх"><select id="qType"><option value="">Бүх төрөл</option><option>Орлого</option><option>Зарлага</option><option>Авлага</option><option>Хувь хүний өр</option><option>Банкны өр</option><option>ББСБ өр</option></select><button type="button" class="secondary" id="resetFinance">Шүүлт арилгах</button></div>
+ </section>
+ <section class="table-wrap"><table><thead><tr><th>Огноо</th><th>Төрөл</th><th>Данс</th><th>Тайлбар</th><th>Дүн</th><th>Үйлдэл</th></tr></thead><tbody id="financeRows"></tbody></table><div id="financeEmpty" class="empty hidden">Бүртгэл алга байна.</div></section>
+</main>
+
+<main id="journal" class="view">
+ <section class="panel">
+  <div class="head"><h2 id="journalFormTitle">Өдрийн тэмдэглэл бичих</h2><button class="secondary small" id="cancelJournalEdit" type="button" hidden>Засвар цуцлах</button></div>
+  <form id="journalForm" class="stack">
+   <div class="grid"><input type="date" id="jDate" required><input type="text" id="jMood" placeholder="Өнөөдрийн сэтгэл санаа (заавал биш)"></div>
+   <input type="text" id="jTitle" placeholder="Гарчиг (жишээ: Өнөөдрийн ажлын тэмдэглэл)" required>
+   <textarea id="jBody" rows="7" placeholder="Өнөөдөр юу хийсэн, юу сурсан, ямар орлого зарлага гарсан, маргааш юу хийхээ бичээрэй..." required></textarea>
+   <div class="grid"><input type="text" id="jTags" placeholder="Түлхүүр үг (таслалаар тусгаарлана)"><button type="submit" id="saveJournal">Тэмдэглэл хадгалах</button></div>
+  </form>
+  <p class="hint">Өдөр бүр нэгээс олон тэмдэглэл бичиж болно. Өмнөх тэмдэглэлээ засах, устгах, хайх боломжтой.</p>
+ </section>
+ <section class="panel">
+  <div class="head"><h2>Өмнөх тэмдэглэлүүд</h2></div>
+  <div class="grid"><input type="month" id="jFilterMonth"><input type="text" id="jSearch" placeholder="Гарчиг, агуулга, түлхүүр үгээр хайх"></div>
+ </section>
+ <section id="journalEntries" class="entries"><div class="empty">Тэмдэглэл одоогоор алга байна.</div></section>
+</main>
+
+<main id="vault" class="view">
+ <section id="vaultGate" class="gate">
+  <h2>🔐 Нууц сейф</h2><p class="hint">PIN кодоо оруулна уу. Анхны PIN: 1234</p>
+  <form id="unlockForm" class="stack"><input type="password" id="pinInput" inputmode="numeric" placeholder="PIN код" required><button class="purple" type="submit">Сейф нээх</button></form>
+  <p id="pinError" style="color:#fda4af"></p>
+ </section>
+ <section id="vaultPanel" class="hidden">
+  <div class="panel">
+   <div class="head"><div><h2>Хувийн мэдээллийн сан</h2><p class="hint">Тэмдэглэл, зураг, PDF болон файл хадгалах</p></div><div class="entry-actions"><button class="secondary" id="changePin">PIN солих</button><button class="danger" id="lockVault">Түгжих</button></div></div>
+   <form id="vaultForm" class="stack"><input id="vTitle" placeholder="Гарчиг"><textarea id="vNote" placeholder="Тэмдэглэл / тайлбар"></textarea><input type="file" id="vFile" accept="image/*,.pdf,.doc,.docx,.txt,.xlsx,.xls,.csv" multiple><p class="hint">Нэг бичлэгт олон зураг болон файл зэрэг сонгож болно. Файл бүр 15 MB хүртэл, нийт хэмжээ 50 MB хүртэл.</p><button class="purple" type="submit">Сейфэд хадгалах</button></form>
+  </div>
+  <section class="panel"><input id="vSearch" placeholder="Нууц бичлэг хайх..."></section>
+  <section id="vaultCards" class="vault-grid"></section>
+ </section>
+ <p class="hint">Анхааруулга: энэ хувилбарын PIN нь дэлгэцийн түгжээний үүрэгтэй. Мэдээлэл браузерын төхөөрөмж дээр хадгалагдах бөгөөд жинхэнэ шифрлэлт, үүлэн нөөцлөлт биш. Банкны PIN, картын CVV зэрэг маш эмзэг мэдээллийг энд бүү хадгалаарай.</p>
+</main>
+</div>
+
+<script>
+(()=> {
+"use strict";
+const DB_NAME="personal_finance_journal_v1", DB_VERSION=1;
+let db, vaultUnlocked=false, editingJournalId=null;
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const money=n=>`${Number(n||0).toLocaleString("en-US")} ₮`;
+function notify(msg,error=false){const el=$("toast");el.textContent=msg;el.className="toast show"+(error?" error":"");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.className="toast",3500)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;for(const s of ["finance","journal","vault","settings"])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function all(store){return new Promise((resolve,reject)=>{const r=db.transaction(store,"readonly").objectStore(store).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function put(store,obj){return new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(obj);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+function del(store,id){return new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function clearStore(store){return new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite");tx.objectStore(store).clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function makeId(){return Date.now()+Math.floor(Math.random()*100000)}
+async function migrateOldData(){try{for(const [key,store] of [["finance_v3_items","finance"],["vault_v3_items","vault"]]){if(localStorage.getItem(key+"_migrated"))continue;const raw=localStorage.getItem(key);if(raw){const list=JSON.parse(raw);if(Array.isArray(list)){for(const x of list){if(store==="vault"&&x.fileData){try{const blob=await (await fetch(x.fileData)).blob();x.fileBlob=blob;delete x.fileData}catch{}}await put(store,x)}}}localStorage.setItem(key+"_migrated","1")}if(!localStorage.getItem("vault_v3_pin_migrated")){const pin=localStorage.getItem("vault_v3_pin");if(pin)await put("settings",{id:"vaultPin",value:pin});localStorage.setItem("vault_v3_pin_migrated","1")}}catch(e){console.warn("Migration:",e)}}
+async function getPin(){const a=await new Promise((resolve,reject)=>{const r=db.transaction("settings").objectStore("settings").get("vaultPin");r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return a?.value||"1234"}
+async function setPin(value){await put("settings",{id:"vaultPin",value})}
+
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));if(b.dataset.view==="finance")renderFinance();if(b.dataset.view==="journal")renderJournal();if(b.dataset.view==="vault"&&vaultUnlocked)renderVault()}));
+
+$("fDate").value=today();$("jDate").value=today();
+$("financeForm").addEventListener("submit",async e=>{e.preventDefault();const amount=Number($("fAmount").value);if(!Number.isFinite(amount)||amount<=0)return notify("0-ээс их зөв дүн оруулна уу.",true);await put("finance",{id:makeId(),date:$("fDate").value,type:$("fType").value,account:$("fAccount").value.trim()||"Бэлэн",amount,note:$("fNote").value.trim()});$("fAmount").value="";$("fNote").value="";await renderFinance();notify("Санхүүгийн бүртгэл хадгалагдлаа.")});
+async function renderFinance(){const list=await all("finance");const month=$("qMonth").value,date=$("qDate").value,q=$("qAccount").value.trim().toLowerCase(),type=$("qType").value;const rows=list.filter(x=>(!month||String(x.date).startsWith(month))&&(!date||x.date===date)&&(!type||x.type===type)&&(!q||`${x.account} ${x.note}`.toLowerCase().includes(q)));let inc=0,exp=0,rec=0,debt=0;for(const x of rows){if(x.type==="Орлого")inc+=+x.amount;if(x.type==="Зарлага")exp+=+x.amount;if(x.type==="Авлага")rec+=+x.amount;if(["Хувь хүний өр","Банкны өр","ББСБ өр"].includes(x.type))debt+=+x.amount}
+$("mIncome").textContent=money(inc);$("mExpense").textContent=money(exp);$("mNet").textContent=money(inc-exp);$("mReceivable").textContent=money(rec);$("mDebt").textContent=money(debt);
+const body=$("financeRows");body.replaceChildren();rows.sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{const tr=document.createElement("tr");[x.date,x.type,x.account,x.note,money(x.amount)].forEach((v,i)=>{const td=node("td","",v);if(i===4)td.style.fontWeight="700";tr.append(td)});const td=node("td");const btn=node("button","danger","Устгах");btn.addEventListener("click",async()=>{if(confirm("Энэ бүртгэлийг устгах уу?")){await del("finance",x.id);renderFinance();notify("Бүртгэл устгагдлаа.")}});td.append(btn);tr.append(td);body.append(tr)});$("financeEmpty").classList.toggle("hidden",rows.length!==0)}
+["qMonth","qDate","qAccount","qType"].forEach(id=>$(id).addEventListener(id==="qAccount"?"input":"change",renderFinance));
+$("resetFinance").onclick=()=>{["qMonth","qDate","qAccount","qType"].forEach(id=>$(id).value="");renderFinance()};
+$("clearFinance").onclick=async()=>{if(confirm("Санхүүгийн бүх бүртгэлийг бүр мөсөн устгах уу?")){await clearStore("finance");renderFinance();notify("Санхүүгийн бүртгэлүүд устлаа.")}};
+
+$("journalForm").addEventListener("submit",async e=>{e.preventDefault();const obj={id:editingJournalId||makeId(),date:$("jDate").value,title:$("jTitle").value.trim(),mood:$("jMood").value.trim(),body:$("jBody").value.trim(),tags:$("jTags").value.trim(),updatedAt:Date.now()};await put("journal",obj);resetJournalForm();await renderJournal();notify("Өдрийн тэмдэглэл хадгалагдлаа.")});
+function resetJournalForm(){$("journalForm").reset();$("jDate").value=today();editingJournalId=null;$("journalFormTitle").textContent="Өдрийн тэмдэглэл бичих";$("saveJournal").textContent="Тэмдэглэл хадгалах";$("cancelJournalEdit").hidden=true}
+$("cancelJournalEdit").onclick=resetJournalForm;
+async function renderJournal(){const list=await all("journal"),month=$("jFilterMonth").value,q=$("jSearch").value.trim().toLowerCase();const filtered=list.filter(x=>(!month||x.date.startsWith(month))&&(!q||`${x.title} ${x.body} ${x.tags} ${x.mood}`.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);const box=$("journalEntries");box.replaceChildren();if(!filtered.length){box.append(node("div","empty","Тохирох тэмдэглэл олдсонгүй."));return}for(const x of filtered){const card=node("article","entry"),top=node("div","entry-top"),left=node("div"),title=node("h3","",x.title),time=node("time","",`${x.date}${x.mood?" · "+x.mood:""}`),actions=node("div","entry-actions");left.append(title,time);const edit=node("button","secondary small","Засах");edit.onclick=()=>{$("jDate").value=x.date;$("jTitle").value=x.title;$("jMood").value=x.mood||"";$("jBody").value=x.body;$("jTags").value=x.tags||"";editingJournalId=x.id;$("journalFormTitle").textContent="Тэмдэглэл засах";$("saveJournal").textContent="Өөрчлөлт хадгалах";$("cancelJournalEdit").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};const remove=node("button","danger","Устгах");remove.onclick=async()=>{if(confirm("Энэ тэмдэглэлийг устгах уу?")){await del("journal",x.id);renderJournal();notify("Тэмдэглэл устгагдлаа.")}};actions.append(edit,remove);top.append(left,actions);card.append(top,node("p","entry-body",x.body));if(x.tags)card.append(node("p","hint","Түлхүүр үг: "+x.tags));box.append(card)}}
+$("jFilterMonth").addEventListener("change",renderJournal);$("jSearch").addEventListener("input",renderJournal);
+
+$("unlockForm").addEventListener("submit",async e=>{e.preventDefault();if($("pinInput").value===await getPin()){vaultUnlocked=true;$("vaultGate").classList.add("hidden");$("vaultPanel").classList.remove("hidden");$("pinError").textContent="";$("pinInput").value="";renderVault()}else $("pinError").textContent="PIN код буруу байна."});
+$("lockVault").onclick=()=>{vaultUnlocked=false;$("vaultPanel").classList.add("hidden");$("vaultGate").classList.remove("hidden")};
+$("changePin").onclick=async()=>{const old=prompt("Одоогийн PIN кодоо оруулна уу:");if(old===null)return;if(old!==await getPin())return notify("Одоогийн PIN буруу байна.",true);const next=prompt("Шинэ PIN (дор хаяж 4 тэмдэгт):");if(next===null)return;if(next.trim().length<4)return notify("PIN хамгийн багадаа 4 тэмдэгт байна.",true);await setPin(next.trim());notify("PIN код шинэчлэгдлээ.")};
+$("vaultForm").addEventListener("submit",async e=>{e.preventDefault();if(!vaultUnlocked)return notify("Эхлээд сейфээ нээнэ үү.",true);const files=Array.from($("vFile").files||[]),title=$("vTitle").value.trim()||"Нууц бичлэг",note=$("vNote").value.trim();if(!files.length&&!note&&!$("vTitle").value.trim())return notify("Гарчиг, тэмдэглэл эсвэл файл оруулна уу.",true);if(files.some(f=>f.size>15*1024*1024))return notify("Файл бүр 15 MB-аас бага байх ёстой.",true);if(files.reduce((sum,f)=>sum+f.size,0)>50*1024*1024)return notify("Нийт файлын хэмжээ 50 MB-аас хэтэрч болохгүй.",true);const attachments=files.map(file=>({blob:file,name:file.name,type:file.type||"application/octet-stream",size:file.size}));await put("vault",{id:makeId(),date:today(),title,note,attachments,fileBlob:null,fileName:"",fileType:""});$("vaultForm").reset();await renderVault();notify(`${files.length} файлтай бичлэг хадгалагдлаа.`)});
+$("vSearch").addEventListener("input",renderVault);
+async function renderVault(){if(!vaultUnlocked)return;const list=await all("vault"),q=$("vSearch").value.trim().toLowerCase(),box=$("vaultCards");box.replaceChildren();const filtered=list.filter(x=>`${x.title} ${x.note} ${x.fileName||""} ${(x.attachments||[]).map(a=>a.name).join(" ")}`.toLowerCase().includes(q)).sort((a,b)=>b.id-a.id);if(!filtered.length){box.append(node("div","empty","Сейфэд бичлэг алга байна."));return}for(const x of filtered){const card=node("article","vault-card");card.append(node("small","hint",x.date),node("h3","",x.title));const files=x.attachments||((x.fileBlob||x.fileData)?[{blob:x.fileBlob||null,data:x.fileData||null,name:x.fileName||"Хуучин файл",type:x.fileType||"",size:0}]:[]);if(files.length){card.append(node("p","hint",`Хавсаргасан файл: ${files.length}`));const gallery=node("div","stack");for(const f of files){const src=f.blob?URL.createObjectURL(f.blob):f.data;if(f.type?.startsWith("image/")&&src){const img=node("img");img.alt=f.name||"Зураг";img.src=src;img.loading="lazy";gallery.append(img);const link=node("a","filelink","Зураг татах: "+(f.name||"image"));link.href=src;link.download=f.name||"image";gallery.append(link)}else if(src){const link=node("a","filelink",`Файл татах: ${f.name||"файл"}${f.size?` (${(f.size/1024/1024).toFixed(2)} MB)`:""}`);link.href=src;link.download=f.name||"file";gallery.append(link)}else{gallery.append(node("p","hint",`${f.name||"Файл"} — урьдчилан харах боломжгүй`))}}card.append(gallery)}if(x.note)card.append(node("p","entry-body",x.note));const remove=node("button","danger","Устгах");remove.style.width="100%";remove.onclick=async()=>{if(confirm("Энэ бичлэгийг устгах уу?")){await del("vault",x.id);renderVault();notify("Бичлэг устгагдлаа.")}};card.append(remove);box.append(card)}}
+(async()=>{try{if(!("indexedDB" in window))throw new Error("Энэ браузер IndexedDB дэмжихгүй байна.");db=await openDB();await migrateOldData();await renderFinance();await renderJournal()}catch(e){console.error(e);notify("Өгөгдлийн сан нээгдсэнгүй. Chrome браузераар нээгээд дахин оролдоно уу.",true)}})();
+})();
+</script>
+</body>
+</html>
